@@ -1,0 +1,104 @@
+{
+  "slow": {
+    "trace_id": "ea2a3adfcbbd2ef8f17a11697992ac86",
+    "total_ms": 1889.824,
+    "span": "chat mock-llm-small",
+    "span_ms": 1701.556,
+    "log": {
+      "ts": "2026-11-26T10:33:51.418273+00:00",
+      "level": "INFO",
+      "service": "observable-agent",
+      "instance": "bb88293dba88",
+      "event": "llm_call",
+      "trace_id": "ea2a3adfcbbd2ef8f17a11697992ac86",
+      "span_id": "9d9de9961ac39db4",
+      "request_id": "f98cf70d08cb",
+      "model": "mock-llm-small",
+      "agent_version": "v2",
+      "input_tokens": 74,
+      "output_tokens": 37,
+      "cost_usd": 3.3e-05,
+      "llm_ms": 1689.2
+    },
+    "exceptions": []
+  },
+  "error": {
+    "trace_id": "f794df4f06a0c4357f4845d5d06607e3",
+    "total_ms": 96.303,
+    "span": "chat mock-llm-small",
+    "span_ms": 69.302,
+    "log": {
+      "ts": "2026-11-26T10:36:32.050088+00:00",
+      "level": "INFO",
+      "service": "observable-agent",
+      "instance": "bb88293dba88",
+      "event": "llm_error",
+      "trace_id": "f794df4f06a0c4357f4845d5d06607e3",
+      "span_id": "288a02e3a77a0593",
+      "request_id": "07977206b686",
+      "error": "Upstream LLM error: 503 Service Unavailable (mock)"
+    },
+    "exceptions": [
+      {
+        "timestamp": 1795689392049220,
+        "fields": [
+          {
+            "key": "event",
+            "type": "string",
+            "value": "exception"
+          },
+          {
+            "key": "exception.escaped",
+            "type": "string",
+            "value": "False"
+          },
+          {
+            "key": "exception.message",
+            "type": "string",
+            "value": "Upstream LLM error: 503 Service Unavailable (mock)"
+          },
+          {
+            "key": "exception.stacktrace",
+            "type": "string",
+            "value": "Traceback (most recent call last):\n  File \"/app/app/main.py\", line 153, in run_agent\n    result = await mock_llm.generate(question, context=context,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/utils/mock_llm.py\", line 205, in generate\n    raise LLMError(\"Upstream LLM error: 503 Service Unavailable (mock)\")\nutils.mock_llm.LLMError: Upstream LLM error: 503 Service Unavailable (mock)\n"
+          },
+          {
+            "key": "exception.type",
+            "type": "string",
+            "value": "utils.mock_llm.LLMError"
+          }
+        ]
+      },
+      {
+        "timestamp": 1795689392049994,
+        "fields": [
+          {
+            "key": "event",
+            "type": "string",
+            "value": "exception"
+          },
+          {
+            "key": "exception.escaped",
+            "type": "string",
+            "value": "False"
+          },
+          {
+            "key": "exception.message",
+            "type": "string",
+            "value": "Upstream LLM error: 503 Service Unavailable (mock)"
+          },
+          {
+            "key": "exception.stacktrace",
+            "type": "string",
+            "value": "Traceback (most recent call last):\n  File \"/home/agent/.local/lib/python3.11/site-packages/opentelemetry/trace/__init__.py\", line 602, in use_span\n    yield span\n  File \"/home/agent/.local/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1136, in start_as_current_span\n    yield span\n  File \"/home/agent/.local/lib/python3.11/site-packages/opentelemetry/trace/__init__.py\", line 441, in start_as_current_span\n    yield span\n  File \"/app/app/main.py\", line 153, in run_agent\n    result = await mock_llm.generate(question, context=context,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/utils/mock_llm.py\", line 205, in generate\n    raise LLMError(\"Upstream LLM error: 503 Service Unavailable (mock)\")\nutils.mock_llm.LLMError: Upstream LLM error: 503 Service Unavailable (mock)\n"
+          },
+          {
+            "key": "exception.type",
+            "type": "string",
+            "value": "utils.mock_llm.LLMError"
+          }
+        ]
+      }
+    ]
+  }
+}

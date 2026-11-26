@@ -1,0 +1,18 @@
+{
+  "AgentHighErrorRate": {
+    "elapsed_s": 82.0,
+    "activeAt": "2026-11-26T10:38:57.401817116Z",
+    "value": "2.032913843175218e-01",
+    "error_rate_setting": 0.2,
+    "slow_rate_setting": 0.0,
+    "other_alert_state": "inactive"
+  },
+  "AgentHighLatencyP95": {
+    "elapsed_s": 150.8,
+    "activeAt": "2026-11-26T10:42:12.401817116Z",
+    "value": "1.921011673151751e+00",
+    "error_rate_setting": 0.0,
+    "slow_rate_setting": 0.3,
+    "other_alert_state": "inactive"
+  }
+}

@@ -109,10 +109,10 @@ python app.py
 
 | Feature | Basic | Advanced | Tại sao quan trọng? |
 |---------|-------|----------|---------------------|
-| Config | Hardcode | Env vars | ... |
-| Health check |  |  | ... |
-| Logging | print() | JSON | ... |
-| Shutdown | Đột ngột | Graceful | ... |
+| Config | Hardcode | Env vars | Có thể đổi cấu hình theo môi trường. |
+| Health check | Không có endpoint | `/health` (liveness), `/ready` (readiness) | Nền tảng kiểm tra tiến trình còn sống và định tuyến đến instance đã sẵn sàng. |
+| Logging | print() | JSON | Log có cấu trúc giúp hệ thống thu thập log tìm và lọc sự kiện. |
+| Shutdown | Đột ngột | Graceful | Cho request đang xử lý thời gian hoàn tất và cho ứng dụng cơ hội dọn tài nguyên. |
 
 ###  Checkpoint 1
 
@@ -150,6 +150,11 @@ cd ../../02-docker/develop
 3. Tại sao COPY requirements.txt trước?
 4. CMD vs ENTRYPOINT khác nhau thế nào?
 
+1. `python:3.11`
+2. `/app`
+3. Giữ cache cài dependencies khi chỉ sửa mã nguồn.
+4. `ENTRYPOINT` đặt chương trình chính. `CMD` đặt lệnh hoặc tham số mặc định.
+
 ###  Exercise 2.2: Build và run
 
 ```bash
@@ -170,6 +175,8 @@ curl http://localhost:8000/ask -X POST \
 docker images my-agent:develop
 ```
 
+Develop: 426 MB (content size).
+
 ###  Exercise 2.3: Multi-stage build
 
 ```bash
@@ -187,6 +194,10 @@ docker build -t my-agent:advanced .
 docker images | grep my-agent
 ```
 
+- `builder` cài công cụ build và Python dependencies.
+- `runtime` chép dependencies và mã ứng dụng sang image slim mới.
+- Image giảm từ 426 MB xuống 57.4 MB (86.5%) nhờ base slim và loại công cụ build khỏi runtime.
+
 ###  Exercise 2.4: Docker Compose stack
 
 **Nhiệm vụ:** Đọc `docker-compose.yml` và vẽ architecture diagram.
@@ -196,6 +207,14 @@ docker compose up
 ```
 
 Services nào được start? Chúng communicate thế nào?
+
+```text
+Client → localhost:80 → nginx → agent:8000
+                                 ├── redis:6379 (cache)
+                                 └── qdrant:6333 (vector DB)
+```
+
+Bốn service dùng mạng `internal`. Agent chờ Redis và Qdrant qua health check.
 
 Test:
 ```bash
